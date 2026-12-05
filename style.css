@@ -1,0 +1,679 @@
+
+/* =================================
+   CHATWRAPPED — DESIGN SYSTEM
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0c0716;
+  --surface: #171027;
+  --surface-light: #211536;
+  --text: #fbf8ff;
+  --muted: #a99bbd;
+  --purple: #b78aff;
+  --pink: #f17ab5;
+  --line: rgba(255,255,255,.09);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* BACKGROUND EFFECTS */
+
+.ambient {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-one {
+  background: #853cff;
+  top: 40px;
+  left: -180px;
+}
+
+.ambient-two {
+  background: #e34e91;
+  right: -180px;
+  top: 450px;
+}
+
+/* HEADER */
+
+.topbar {
+  height: 76px;
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font: 700 20px "Space Grotesk";
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#d18aff,#7738d5);
+  box-shadow: 0 0 25px #a45aff55;
+}
+
+.brand-year {
+  font-size: 11px;
+  color: #d5b5ff;
+  background: #302044;
+  padding: 5px 8px;
+  border-radius: 7px;
+}
+
+.privacy {
+  font-size: 12px;
+  color: #c9c0d5;
+}
+
+.privacy-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #69e2a2;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 28px 90px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 0 75px;
+}
+
+.eyebrow,
+.panel-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c5a1ff;
+}
+
+.sparkle {
+  color: #ffcf70;
+  font-size: 17px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font: 700 clamp(55px,8vw,88px)/1 "Space Grotesk";
+  letter-spacing: -5px;
+  margin: 22px 0;
+}
+
+.hero h1 span,
+.results-heading h2 span {
+  background: linear-gradient(100deg,#c79aff,#ff83b9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-copy {
+  color: #b9b0c6;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 490px;
+  margin: 0 auto 35px;
+}
+
+/* UPLOAD CARD */
+
+.upload-card {
+  max-width: 500px;
+  margin: auto;
+  padding: 32px 28px 25px;
+  border: 1px solid rgba(201,164,255,.25);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#241638dd,#171027ee);
+  box-shadow: 0 20px 80px #0005;
+  transition: .3s ease;
+}
+
+.upload-card:hover {
+  border-color: #b78aff77;
+  transform: translateY(-3px);
+}
+
+.upload-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 17px;
+  background: #382655;
+  color: #d6b9ff;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  margin: 0 auto 18px;
+}
+
+.upload-card h2 {
+  font: 600 23px "Space Grotesk";
+  margin-bottom: 9px;
+}
+
+.upload-card p {
+  color: #b8afc4;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.upload-card strong {
+  color: white;
+}
+
+.upload-button {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(100deg,#c99aff,#a96eff);
+  color: #1b102b;
+  padding: 14px 23px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 8px 25px #a96eff33;
+}
+
+.upload-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #a96eff66;
+}
+
+#chatFiles {
+  display: none;
+}
+
+.file-status {
+  font-size: 12px;
+  color: #c8b5e2;
+  margin-top: 14px;
+  min-height: 16px;
+}
+
+.privacy-note {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 20px;
+  color: #aaa1b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.helper {
+  font-size: 11px;
+  color: #82788f;
+  margin-top: 20px;
+}
+
+/* RESULTS */
+
+.hidden {
+  display: none !important;
+}
+
+.results {
+  padding-top: 35px;
+  animation: fadeUp .7s ease both;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.results-heading h2 {
+  font: 700 clamp(34px,5vw,52px) "Space Grotesk";
+  letter-spacing: -2px;
+  margin: 10px 0 0;
+}
+
+.text-button {
+  background: #211536;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: #d8c9ec;
+  padding: 11px 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.text-button:hover {
+  background: #382450;
+  border-color: #b78aff;
+}
+
+/* STATISTICS */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 23px;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.purple {
+  background: linear-gradient(145deg,#7045b5,#35205f);
+}
+
+.orange {
+  background: linear-gradient(145deg,#a94f55,#713322);
+}
+
+.green {
+  background: linear-gradient(145deg,#187b68,#145345);
+}
+
+.pink {
+  background: linear-gradient(145deg,#a64170,#6d2b50);
+}
+
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #ffffffbb;
+}
+
+.stat-number {
+  font: 700 35px "Space Grotesk";
+  overflow-wrap: anywhere;
+}
+
+.person-number {
+  font-size: 22px;
+}
+
+.emoji-number {
+  font-size: 43px;
+}
+
+.day-number {
+  font-size: 23px;
+}
+
+.stat-foot {
+  font-size: 10px;
+  color: #ffffffb5;
+}
+
+/* PANELS */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.panel {
+  background: linear-gradient(145deg,#1d142e,#171027);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 25px;
+  box-shadow: 0 12px 35px #0002;
+}
+
+.panel h3 {
+  font: 600 21px "Space Grotesk";
+  margin: 10px 0 23px;
+}
+
+/* PEOPLE RANKING */
+
+.rank-item {
+  margin: 16px 0;
+}
+
+.rank-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.rank-info span:first-child {
+  color: #e6d9f4;
+}
+
+.rank-info span:last-child {
+  color: #bca4d9;
+  font-weight: 700;
+}
+
+.rank-bar {
+  height: 7px;
+  background: #30213f;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.rank-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#9b5de5,#e98bbd);
+  transition: width 1s ease;
+}
+
+/* ACTIVITY CHART */
+
+.hour-chart {
+  height: 155px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.hour-column {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+}
+
+.hour-bar {
+  width: 100%;
+  background: linear-gradient(180deg,#d39bff,#7945b9);
+  border-radius: 5px 5px 1px 1px;
+  transition: height .5s ease;
+}
+
+.hour-label {
+  height: 17px;
+  margin-top: 6px;
+  font-size: 8px;
+  color: #92869f;
+}
+
+.chart-legend {
+  font-size: 10px;
+  color: #8f849c;
+  margin-top: 12px;
+}
+
+/* WORD CLOUD */
+
+.word-panel {
+  margin-top: 16px;
+}
+
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.word-tag {
+  background: #30213f;
+  border: 1px solid #4b345f;
+  border-radius: 99px;
+  padding: 9px 14px;
+  color: #d9c1f4;
+  transition: .2s;
+}
+
+.word-tag:hover {
+  background: #54346e;
+  transform: scale(1.06);
+}
+
+.word-tag:nth-child(3n) {
+  background: #3a2440;
+  color: #ffc2d9;
+}
+
+/* FOOTER */
+
+.disclaimer {
+  font-size: 11px;
+  color: #8c8299;
+  line-height: 1.7;
+  margin-top: 22px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 28px;
+  display: flex;
+  justify-content: space-between;
+  color: #81778e;
+  font-size: 11px;
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:760px) {
+  main {
+    padding: 28px 17px 60px;
+  }
+
+  .topbar {
+    padding: 0 17px;
+  }
+
+  .privacy {
+    font-size: 0;
+  }
+
+  .hero {
+    padding: 55px 0 48px;
+  }
+
+  h1 {
+    font-size: clamp(48px,12vw,65px);
+    letter-spacing: -3px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-heading {
+    align-items: start;
+    gap: 12px;
+  }
+
+  .results-heading h2 {
+    font-size: 34px;
+  }
+
+  .stat-card {
+    min-height: 145px;
+    padding: 16px;
+  }
+
+  .stat-number {
+    font-size: 29px;
+  }
+
+  .person-number,
+  .day-number {
+    font-size: 19px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  footer {
+    padding: 20px 17px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(max-width:380px) {
+  .brand {
+    font-size: 16px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-number {
+    font-size: 25px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+}
+
+/* CONVERSATION INTELLIGENCE */
+
+.conversation-panel {
+  margin-top: 16px;
+}
+
+.conversation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.insight-card {
+  background: linear-gradient(145deg, #291b40, #1b122b);
+  border: 1px solid rgba(183,138,255,.15);
+  border-radius: 16px;
+  padding: 19px;
+  min-width: 0;
+  transition: .25s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(183,138,255,.5);
+}
+
+.insight-icon {
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.insight-label {
+  color: #bba9d2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 9px;
+}
+
+.insight-number {
+  font: 700 25px "Space Grotesk";
+  overflow-wrap: anywhere;
+  margin-bottom: 7px;
+}
+
+.insight-detail {
+  color: #a99bbd;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media(max-width:500px) {
+  .conversation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-card {
+    padding: 17px;
+  }
+}

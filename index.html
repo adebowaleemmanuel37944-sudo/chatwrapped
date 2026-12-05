@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1d">
+  <title>WhatsApp Wrapped — Your year in chats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">w</span> chatwrapped<span class="brand-year">2026</span></a>
+    <span class="privacy"><span class="privacy-dot"></span> Your chats stay on your device</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="sparkle">✳</span> YOUR YEAR, YOUR STORY</div>
+      <h1>Every message<br>has a <span>story.</span></h1>
+      <p class="hero-copy">Find the moments, people and little habits that made your WhatsApp year yours.</p>
+      <div class="upload-card">
+        <div class="upload-icon">↥</div>
+        <h2>Bring your chats to life</h2>
+        <p>Choose one or more WhatsApp <strong>.txt</strong> chat exports.</p>
+        <label class="upload-button" for="chatFiles">Choose chat files <span>↗</span></label>
+        <input id="chatFiles" type="file" accept=".txt,text/plain" multiple>
+        <div class="file-status" id="fileStatus">No files selected yet</div>
+        <div class="privacy-note">🔒 Files are analysed locally in your browser. They are not sent to a server.</div>
+      </div>
+      <p class="helper">WhatsApp → open a chat → Export chat → Without media</p>
+    </section>
+
+    <section class="results hidden" id="results">
+      <div class="results-heading">
+        <div><div class="eyebrow">YOUR 2026 IN MESSAGES</div><h2>Your year, <span>unwrapped.</span></h2></div>
+        <button class="text-button" id="startOver">Start over ↗</button>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card purple"><div class="stat-label">TOTAL MESSAGES</div><div class="stat-number" id="totalMessages">0</div><div class="stat-foot">Across your uploaded chats</div></article>
+        <article class="stat-card orange"><div class="stat-label">YOUR TOP PERSON</div><div class="stat-number person-number" id="topPerson">—</div><div class="stat-foot" id="topPersonCount">Most messages in one chat</div></article>
+        <article class="stat-card green"><div class="stat-label">YOUR FAVOURITE EMOJI</div><div class="stat-number emoji-number" id="topEmoji">—</div><div class="stat-foot" id="topEmojiCount">Your most-used emoji</div></article>
+        <article class="stat-card pink"><div class="stat-label">YOUR BUSIEST DAY</div><div class="stat-number day-number" id="busyDay">—</div><div class="stat-foot" id="busyDayCount">Your most active date</div></article>
+      </div>
+
+<!-- CONVERSATION INTELLIGENCE -->
+<div class="panel conversation-panel">
+  <div class="panel-kicker">THE CONVERSATION</div>
+  <h3>Who takes the lead? 👀</h3>
+
+  <div class="conversation-grid">
+
+    <div class="insight-card">
+      <div class="insight-icon">💬</div>
+      <div class="insight-label">CONVERSATIONS STARTED</div>
+      <div class="insight-number" id="conversationLeader">—</div>
+      <div class="insight-detail" id="conversationBreakdown">
+        Waiting for chat analysis
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">🌅</div>
+      <div class="insight-label">MORNING INITIATOR</div>
+      <div class="insight-number" id="morningLeader">—</div>
+      <div class="insight-detail" id="morningBreakdown">
+        First message between 5 AM and noon
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">📅</div>
+      <div class="insight-label">DAILY INITIATOR</div>
+      <div class="insight-number" id="dailyLeader">—</div>
+      <div class="insight-detail" id="dailyBreakdown">
+        First message of each calendar day
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-icon">⚡</div>
+      <div class="insight-label">FASTER REPLIES</div>
+      <div class="insight-number" id="replyLeader">—</div>
+      <div class="insight-detail" id="replyBreakdown">
+        Average response time
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      <div class="detail-grid">
+        <article class="panel"><div class="panel-kicker">THE PEOPLE</div><h3>Who filled your chats?</h3><div id="peopleList" class="rank-list"></div></article>
+        <article class="panel"><div class="panel-kicker">THE TIMING</div><h3>When were you most active?</h3><div id="hourChart" class="hour-chart"></div><div class="chart-legend">Messages by hour of the day</div></article>
+      </div>
+      <div class="panel word-panel"><div class="panel-kicker">YOUR VOCABULARY</div><h3>Words you kept coming back to</h3><div id="wordCloud" class="word-cloud"></div></div>
+      <p class="disclaimer" id="fileSummary"></p>
+    </section>
+  </main>
+  <footer><span>chatwrapped © 2026</span><span>Made for the messages that matter.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
